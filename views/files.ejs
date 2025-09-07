@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>files</title>
+</head>
+<body>
+    <h1>My Fils</h1>
+    <a href="/files/upload">upload File</a>
+    <a href="/files/make-folder">add Folder</a>
+    <h3>Files</h3>
+    <% files.forEach((file)=>{ %>
+    <div>
+      <%= file.name %> size: <%= file.size%>
+      <form action="/files/<%= file.id %>/download" method="POST">
+        <button type='submit'>Download</button>
+      </form>
+    </div>
+    <% }) %>
+    <h3>Folders</h3>
+    <% folders.forEach((folder)=>{ %>
+    <a href="/files/folder/<%= folder.id %>"><%= folder.name %></a>
+    <% }) %>
+</body>
+</html>
